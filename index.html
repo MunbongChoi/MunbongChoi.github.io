@@ -360,17 +360,27 @@ table.mt.integration-table th:first-child{white-space:normal}
 
 /* Domain grouping: Vision · LLM · Audio, with a sticky tab bar */
 html{scroll-padding-top:72px}
-nav.case-nav{position:sticky;top:0;z-index:15;background:var(--bg);gap:4px 8px;padding:10px 0}
-nav.case-nav a{min-height:40px;padding:0 14px;border:1px solid transparent;border-radius:6px;font-size:15px;font-weight:500}
-nav.case-nav a:hover,nav.case-nav a:focus-visible{border-color:var(--line);border-bottom-color:var(--line)}
+/* One domain menu: full cards at the top, folding into a slim fixed bar once they scroll away */
+nav.case-index{grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.case-index a{position:relative}
+nav.case-index a[aria-current="true"]::before{content:"";position:absolute;left:0;right:24px;top:-1px;height:3px;background:var(--accent-ink)}
+nav.case-index a+a[aria-current="true"]::before{left:24px;right:0}
+nav.case-index a[aria-current="true"] strong{color:var(--accent-ink)}
+nav.case-nav{position:fixed;top:0;left:0;right:0;z-index:30;display:block;padding:0;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-105%);visibility:hidden;transition:transform .2s ease,visibility .2s}
+nav.case-nav.show{transform:none;visibility:visible}
+nav.case-nav .bar{max-width:1080px;margin:0 auto;padding:8px 24px;display:flex;gap:4px 8px;overflow-x:auto}
+nav.case-nav a{flex:none;min-height:40px;padding:0 14px;border:1px solid transparent;border-radius:6px;font-size:15px;font-weight:500;color:var(--ink-2)}
+nav.case-nav a:hover,nav.case-nav a:focus-visible{color:var(--ink);border-color:var(--line)}
 nav.case-nav a[aria-current="true"],nav.case-nav a[aria-current="true"]:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:860px){nav.case-index{grid-template-columns:1fr}nav.case-index a[aria-current="true"]::before,nav.case-index a+a[aria-current="true"]::before{left:-12px;right:auto;top:16px;bottom:16px;width:3px;height:auto}nav.case-nav .bar{padding-inline:16px}}
+@media (prefers-reduced-motion:reduce){nav.case-nav{transition:none}}
 .domain{margin-top:112px;padding-top:24px;border-top:3px solid var(--ink);display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:baseline}
 .domain .label{color:var(--accent-ink)}
 .domain h2{font-size:clamp(32px,4.4vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
 .domain p{margin-top:10px;color:var(--ink-2);max-width:66ch;font-size:15px;line-height:26px}
 .domain+section.case,.domain+.tools-lead{margin-top:40px}
 .llm-items .publication .authors{font-size:13px;color:var(--muted);margin-top:2px}
-@media (max-width:860px){.domain{grid-template-columns:1fr;gap:6px;margin-top:72px}nav.case-nav{overflow-x:auto;flex-wrap:nowrap}nav.case-nav a{flex:none}}
+@media (max-width:860px){.domain{grid-template-columns:1fr;gap:6px;margin-top:72px}}
 
 /* Case-study reading path: decisions first, detailed evidence on demand. */
 .skip-link{position:fixed;left:16px;top:16px;z-index:20;transform:translateY(-160%);background:var(--surface);padding:12px 20px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
@@ -544,12 +554,13 @@ section.tool-case{margin-top:48px}
  <p class="role">건물이 합쳐지는 분할 오류, 잡음에 묻히는 동물 소리, 장비에 맞지 않는 생성 모델을 다루어 왔다. 문제에 맞춰 정답 데이터와 모델 구조, 서비스 구성을 바꾸고 검증 결과를 실제 작업 도구로 연결한다.</p></div>
  <div class="meta"><span><b>(주)포스웨이브</b> AI 엔지니어</span><span><b>고려대 MILab</b> 논문 4편 · 제1저자 3편</span><span>KCC 2024 우수논문상</span><span class="mono">ansqhd7566@naver.com</span></div>
 </header>
-<nav class="case-nav" aria-label="포트폴리오 분야"><a href="#vision">Vision</a><a href="#llm">LLM</a><a href="#audio-domain">Audio</a><a href="#research">논문·연구 이력</a></nav>
-<div class="case-index" aria-label="분야별 대표 사례">
+<nav class="case-index" id="domain-menu" aria-label="포트폴리오 분야">
  <a href="#vision"><span class="label">Vision</span><strong>반복되는 건물 경계 오류</strong><span>모델 비교에서 정답 표현·타일 조건 개선으로, 라벨링·변화탐지 검수 도구까지</span></a>
  <a href="#llm"><span class="label">LLM</span><strong>검색 엔진의 신조어·동의어</strong><span>검색 어휘 사전 구축 연구와 로컬 LLM 분석 보조</span></a>
  <a href="#audio-domain"><span class="label">Audio</span><strong>혼합음 속 목표 소리 · 음악 생성</strong><span>소리 질의 기반 추출, 주의집중 게이트, Weak / Strong 모델 라우팅</span></a>
-</div>
+ <a href="#research"><span class="label">Research</span><strong>논문·연구 이력</strong><span>논문 4편 · 제1저자 3편, KCC 2024 우수논문상, 연구과제 5건</span></a>
+</nav>
+<nav class="case-nav" id="domain-bar" aria-label="포트폴리오 분야 바로가기" inert><div class="bar"><a href="#vision">Vision</a><a href="#llm">LLM</a><a href="#audio-domain">Audio</a><a href="#research">논문·연구 이력</a></div></nav>
 <div class="domain" id="vision"><div class="label">Vision</div><div><h2>Vision</h2><p>위성·드론 영상의 건물·도로 추출과 학습데이터 개선, 그리고 결과를 검토·수정하는 라벨링·지도·변화탐지 도구.</p></div></div>
 <section aria-labelledby="spatial-title" class="case" id="spatial">
 <div class="case-head"><div class="label">Vision · Spatial AI</div><div><h2 id="spatial-title">건물 경계 오류와<br/>학습데이터 개선</h2><p>에티오피아 부동산 특성 DB 구축 가능성 검토 · AI 모델 비교·데이터 개선·QGIS 구현 담당</p></div></div>
@@ -951,12 +962,17 @@ section.tool-case{margin-top:48px}
 
 <script>
 (function(){
-  var links=[].slice.call(document.querySelectorAll('.case-nav a'));
-  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var menu=document.getElementById('domain-menu'),bar=document.getElementById('domain-bar');
+  var links=[].slice.call(document.querySelectorAll('#domain-menu a,#domain-bar a'));
+  var ids=['vision','llm','audio-domain','research'];
+  var targets=ids.map(function(id){return document.getElementById(id);});
   function update(){
-    var cur=-1;
-    for(var i=0;i<targets.length;i++){if(targets[i]&&targets[i].getBoundingClientRect().top<=96)cur=i;}
-    links.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+    var off=bar.classList.contains('show')?bar.offsetHeight+24:96,cur=-1;
+    for(var i=0;i<targets.length;i++){if(targets[i]&&targets[i].getBoundingClientRect().top<=off)cur=i;}
+    links.forEach(function(a){if(cur>=0&&a.getAttribute('href')==='#'+ids[cur])a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+    var folded=menu.getBoundingClientRect().bottom<0;
+    bar.classList.toggle('show',folded);
+    if(folded)bar.removeAttribute('inert');else bar.setAttribute('inert','');
   }
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
