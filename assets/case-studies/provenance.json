@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-16",
-  "scope": "Problem, method, rationale, and evidence for vision, audio, and music generation.",
+  "updated": "2026-12-03",
+  "scope": "Problem, method, rationale, and evidence for vision, LLM, audio, and music generation.",
   "sources": [
     {
       "title": "최문봉_포트폴리오.pdf",
@@ -29,6 +29,10 @@
     {
       "url": "https://muzig.ai/ko/",
       "use": "Existing public service reference"
+    },
+    {
+      "url": "https://github.com/MunbongChoi/MunbongChoi",
+      "use": "LLM project descriptions (ChatGPT synonym dictionary, RAG) and KDBC 2023 co-authored paper listing"
     }
   ],
   "diagrams": [
